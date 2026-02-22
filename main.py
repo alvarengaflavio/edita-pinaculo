@@ -13,8 +13,9 @@ from PySide6.QtCore import QFile, Qt
 try:
     scripts_path = os.path.dirname(os.path.realpath(__file__))
 except:
-    scripts_path = r"/home/flavio/.local/share/Steam/steamapps/common/SlayTheSpire/saves/edite-o-spire"
+    scripts_path = r"/home/flavio/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/SlayTheSpire/saves/edite-o-pinaculo"
 
+saves_path= r"/home/flavio/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/SlayTheSpire/saves/"
 sys.path.append(scripts_path)
 
 scripts_path + "/ui/ux.ui"
@@ -117,7 +118,7 @@ class MainWindow(QDialog):
 
     def loadFile(self):
         print("loadFile chamado")
-        self.uri = QFileDialog.getOpenFileName(self.ui, "Select Directory", r"/home/flavio/.local/share/Steam/steamapps/common/SlayTheSpire/saves")
+        self.uri = QFileDialog.getOpenFileName(self.ui, "Select Directory", saves_path)
         print(f"Arquivo selecionado: {self.uri[0]}")
         
         if not self.uri[0]:  # Usuário cancelou
