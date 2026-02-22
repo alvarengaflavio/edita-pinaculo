@@ -1,0 +1,1051 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>STS_Save_Editor</class>
+ <widget class="QWidget" name="Editor_SAVE_STS">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>650</width>
+    <height>1000</height> <!-- Aumentei para 1000px para mais espaço -->
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Editor de Pináculos</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* Modern Light Theme with Card Game Aesthetic */
+QWidget {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background-color: #f5f7fa;
+    color: #333333;
+}
+
+/* Main Container */
+QWidget#Editor_SAVE_STS {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #f0f4f8, stop:1 #e6ebf5);
+}
+
+/* Group Boxes */
+QGroupBox {
+    background-color: white;
+    border: 2px solid #e1e8f0;
+    border-radius: 10px;
+    margin-top: 8px;
+    padding-top: 12px;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 11pt;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 10px 0 10px;
+    background-color: white;
+    color: #4a5568;
+    border-radius: 4px;
+}
+
+/* Stats Group - Texto maior e legível */
+QGroupBox#statsGroup {
+    border: 2px solid #c3dafe;
+    background-color: #f0f9ff;
+    min-height: 90px; /* Aumentado de 60px */
+    max-height: 100px; /* Aumentado de 80px */
+}
+
+QGroupBox#statsGroup::title {
+    color: #3182ce;
+    font-weight: 700;
+    font-size: 12pt; /* Título maior */
+}
+
+/* Labels e inputs das estatísticas - TEXTO MAIOR */
+QGroupBox#statsGroup QLabel {
+    font-size: 11pt; /* Aumentado de 10pt */
+    font-weight: 600;
+    color: #2c5282;
+    min-height: 25px;
+}
+
+QGroupBox#statsGroup QLineEdit {
+    font-size: 11pt; /* Aumentado de 10pt */
+    font-weight: bold;
+    color: #2b6cb0;
+    min-height: 28px;
+    max-width: 75px; /* Um pouco maior */
+    min-width: 75px;
+    background-color: #ebf8ff;
+    border: 2px solid #90cdf4;
+    border-radius: 6px;
+    padding: 5px 8px;
+    text-align: center;
+}
+
+/* Bottled Group */
+QGroupBox#bottledGroup {
+    border: 2px solid #fed7d7;
+    background-color: #fff5f5;
+    min-height: 120px;
+    max-height: 140px;
+}
+
+QGroupBox#bottledGroup::title {
+    color: #e53e3e;
+    font-weight: 700;
+}
+
+/* Cards Group - Expandido */
+QGroupBox#cardsGroup {
+    border: 2px solid #c6f6d5;
+    background-color: #f0fff4;
+    min-height: 280px;
+}
+
+QGroupBox#cardsGroup::title {
+    color: #38a169;
+    font-weight: 700;
+}
+
+/* Relics Group - Expandido MAS com margem para status bar */
+QGroupBox#relicsGroup {
+    border: 2px solid #e9d8fd;
+    background-color: #faf5ff;
+    min-height: 280px; /* Reduzido de 320px para dar espaço ao status */
+    max-height: 320px; /* Reduzido de 400px */
+}
+
+QGroupBox#relicsGroup::title {
+    color: #805ad5;
+    font-weight: 700;
+}
+
+/* Input Fields */
+QLineEdit {
+    padding: 6px 10px;
+    background-color: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    color: #2d3748;
+    font-size: 10pt;
+    selection-background-color: #4299e1;
+    selection-color: white;
+}
+
+QLineEdit:focus {
+    border: 2px solid #4299e1;
+    background-color: #ebf8ff;
+}
+
+QLineEdit[placeholder] {
+    color: #a0aec0;
+    font-style: italic;
+}
+
+/* Bottled Card Inputs */
+QLineEdit#flame,
+QLineEdit#lightning,
+QLineEdit#tornado {
+    min-height: 30px;
+}
+
+QLineEdit#flame {
+    border: 2px solid #feb2b2;
+    background-color: #fff5f5;
+}
+
+QLineEdit#lightning {
+    border: 2px solid #fbd38d;
+    background-color: #fffaf0;
+}
+
+QLineEdit#tornado {
+    border: 2px solid #9ae6b4;
+    background-color: #f0fff4;
+}
+
+/* Buttons */
+QPushButton {
+    padding: 8px 16px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #5a67d8, stop:1 #4c51bf);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 10pt;
+    min-height: 32px;
+    margin: 2px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #4c51bf, stop:1 #434190);
+    border: 2px solid #434190;
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #434190, stop:1 #3c366b);
+}
+
+/* Specific Button Styling */
+QPushButton#load {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #38a169, stop:1 #2f855a);
+}
+
+QPushButton#load:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2f855a, stop:1 #276749);
+}
+
+QPushButton#save {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3182ce, stop:1 #2b6cb0);
+}
+
+QPushButton#save:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2b6cb0, stop:1 #2c5282);
+}
+
+QPushButton#addCard {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #ed8936, stop:1 #dd6b20);
+}
+
+QPushButton#addCard:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #dd6b20, stop:1 #c05621);
+}
+
+/* Bottle Labels with Icons */
+QLabel#flame_label,
+QLabel#lightning_label,
+QLabel#tornado_label {
+    min-width: 180px;
+    font-size: 10pt;
+}
+
+QLabel#flame_label {
+    color: #c53030;
+    font-weight: 600;
+}
+
+QLabel#lightning_label {
+    color: #d69e2e;
+    font-weight: 600;
+}
+
+QLabel#tornado_label {
+    color: #38a169;
+    font-weight: 600;
+}
+
+/* Tables - Mais espaço para scroll */
+QTableWidget {
+    background-color: white;
+    alternate-background-color: #f7fafc;
+    gridline-color: #e2e8f0;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    selection-background-color: #4299e1;
+    selection-color: white;
+}
+
+QTableWidget::item {
+    padding: 6px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+QTableWidget::item:selected {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #4299e1, stop:1 #3182ce);
+    color: white;
+    font-weight: bold;
+}
+
+/* Table Headers */
+QHeaderView::section {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #edf2f7, stop:1 #e2e8f0);
+    padding: 8px;
+    border: 1px solid #cbd5e0;
+    color: #4a5568;
+    font-weight: 600;
+    font-size: 10pt;
+    border-radius: 4px;
+}
+
+/* ComboBox */
+QComboBox {
+    padding: 6px 10px;
+    background-color: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    color: #2d3748;
+    min-height: 32px;
+    font-size: 10pt;
+}
+
+QComboBox::drop-down {
+    border: none;
+    border-left: 2px solid #e2e8f0;
+    width: 25px;
+    border-radius: 0 6px 6px 0;
+}
+
+QComboBox QAbstractItemView {
+    background-color: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    color: #2d3748;
+    selection-background-color: #4299e1;
+    selection-color: white;
+    padding: 6px;
+}
+
+QLabel#statusLabel {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #edf2f7, stop:1 #e2e8f0);
+    color: #718096;
+    padding: 6px 10px;
+    border: 2px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 6pt;
+    font-style: italic;
+    max-height: 10px; /* Reduzido de 30px */
+    min-height: 10px;
+    margin-top: 2px; /* Espaço extra acima */
+}
+
+/* Scrollbars - Better visibility */
+QScrollBar:vertical {
+    background-color: #f7fafc;
+    width: 16px;
+    border-radius: 8px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #cbd5e0;
+    border-radius: 8px;
+    min-height: 40px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #a0aec0;
+}
+
+/* Card Count Label */
+QLabel#cardCountLabel {
+    color: #2f855a;
+    font-weight: bold;
+    font-size: 10pt;
+    background-color: #f0fff4;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 2px solid #9ae6b4;
+}
+
+/* Relic Count Label */
+QLabel#relicCountLabel {
+    color: #805ad5;
+    font-weight: bold;
+    font-size: 10pt;
+    background-color: #faf5ff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 2px solid #d6bcfa;
+}
+
+/* Layouts mais compactos para seções pequenas */
+QGroupBox#statsGroup QGridLayout {
+    spacing: 10px;
+}
+
+QGroupBox#bottledGroup QVBoxLayout {
+    spacing: 8px;
+}
+</string>
+  </property>
+  
+  <layout class="QVBoxLayout" name="verticalLayout_2">
+   <property name="spacing">
+    <number>6</number>
+   </property>
+   <property name="leftMargin">
+    <number>10</number>
+   </property>
+   <property name="topMargin">
+    <number>10</number>
+   </property>
+   <property name="rightMargin">
+    <number>10</number>
+   </property>
+   <property name="bottomMargin">
+    <number>10</number>
+   </property>
+   
+   <!-- File Selection - Compact -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_4">
+     <property name="spacing">
+      <number>8</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="fileLabel">
+       <property name="text">
+        <string>📁 Arquivo:</string>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>65</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>10</pointsize>
+         <weight>600</weight>
+        </font>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="filePath">
+       <property name="placeholderText">
+        <string>Selecione um arquivo de save...</string>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>10</pointsize>
+        </font>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="load">
+       <property name="text">
+        <string>🔓 Carregar</string>
+       </property>
+       <property name="toolTip">
+        <string>Carregar arquivo de save do Slay the Spire</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="save">
+       <property name="text">
+        <string>💾 Salvar</string>
+       </property>
+       <property name="toolTip">
+        <string>Salvar alterações no arquivo</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   
+   <!-- Stats Section - TEXTO MAIOR e legível -->
+   <item>
+    <widget class="QGroupBox" name="statsGroup">
+     <property name="title">
+      <string>📊 Estatísticas</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <property name="horizontalSpacing">
+       <number>12</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>12</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="health_label">
+        <property name="text">
+         <string>❤️ Vida:</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>55</width>
+          <height>28</height> <!-- Altura fixa para melhor alinhamento -->
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize> <!-- Tamanho da fonte aumentado -->
+          <weight>600</weight>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="health">
+        <property name="maximumSize">
+         <size>
+          <width>80</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize> <!-- Tamanho da fonte aumentado -->
+          <weight>600</weight>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="max_health_label">
+        <property name="text">
+         <string>🛡️ Máx:</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>55</width>
+          <height>28</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize> <!-- Tamanho da fonte aumentado -->
+          <weight>600</weight>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QLineEdit" name="max_health">
+        <property name="maximumSize">
+         <size>
+          <width>80</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize> <!-- Tamanho da fonte aumentado -->
+          <weight>600</weight>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="gold_label">
+        <property name="text">
+         <string>💰 Ouro:</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>55</width>
+          <height>28</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize> <!-- Tamanho da fonte aumentado -->
+          <weight>600</weight>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="gold">
+        <property name="maximumSize">
+         <size>
+          <width>80</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize> <!-- Tamanho da fonte aumentado -->
+          <weight>600</weight>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="mana_label">
+        <property name="text">
+         <string>⚡ Energia:</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>60</width>
+          <height>28</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize> <!-- Tamanho da fonte aumentado -->
+          <weight>600</weight>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QLineEdit" name="mana">
+        <property name="maximumSize">
+         <size>
+          <width>80</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize> <!-- Tamanho da fonte aumentado -->
+          <weight>600</weight>
+         </font>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   
+   <!-- Bottled Cards Section - Compact -->
+   <item>
+    <widget class="QGroupBox" name="bottledGroup">
+     <property name="title">
+      <string>🍶 Engarrafadas</string>
+     </property>
+     <property name="toolTip">
+      <string>Cartas que começam automaticamente na sua mão a cada combate</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalBottledLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="leftMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>10</number>
+      </property>
+      <property name="topMargin">
+       <number>8</number>
+      </property>
+      <property name="bottomMargin">
+       <number>8</number>
+      </property>
+      
+      <!-- Bottled Flame Row -->
+      <item>
+       <layout class="QHBoxLayout" name="flameLayout">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="flame_label">
+          <property name="text">
+           <string>🔥 Flame (Ataque):</string>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>130</width>
+            <height>0</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="flame">
+          <property name="placeholderText">
+           <string>Ex: Bash, Strike...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      
+      <!-- Bottled Lightning Row -->
+      <item>
+       <layout class="QHBoxLayout" name="lightningLayout">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lightning_label">
+          <property name="text">
+           <string>⚡ Lightning (Habilidade):</string>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>150</width>
+            <height>0</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="lightning">
+          <property name="placeholderText">
+           <string>Ex: Defend, Blur...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      
+      <!-- Bottled Tornado Row -->
+      <item>
+       <layout class="QHBoxLayout" name="tornadoLayout">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="tornado_label">
+          <property name="text">
+           <string>🌪️ Tornado (Poder):</string>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>140</width>
+            <height>0</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="tornado">
+          <property name="placeholderText">
+           <string>Ex: Demon Form...</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   
+   <!-- Cards Section - Boa altura para scroll -->
+   <item>
+    <widget class="QGroupBox" name="cardsGroup">
+     <property name="title">
+      <string>🃏 Cartas do Deck</string>
+     </property>
+     <layout class="QVBoxLayout" name="cards_layout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="label_2">
+          <property name="text">
+           <string>Adicionar:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="cardList">
+          <property name="minimumWidth">
+           <number>200</number>
+          </property>
+          <property name="editable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="addCard">
+          <property name="text">
+           <string>🔼 Adicionar</string>
+          </property>
+          <property name="toolTip">
+           <string>Adicionar carta selecionada ao deck</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="cardCountLabel">
+          <property name="text">
+           <string>📚 Total: 0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="cards">
+        <property name="alternatingRowColors">
+         <bool>true</bool>
+        </property>
+        <property name="selectionMode">
+         <enum>QAbstractItemView::ExtendedSelection</enum>
+        </property>
+        <property name="selectionBehavior">
+         <enum>QAbstractItemView::SelectRows</enum>
+        </property>
+        <property name="minimumHeight">
+         <number>200</number>
+        </property>
+        <property name="maximumHeight">
+         <number>250</number> <!-- Reduzido para não sobrepor -->
+        </property>
+        <property name="showGrid">
+         <bool>false</bool>
+        </property>
+        <column>
+         <property name="text">
+          <string>🃏 Carta</string>
+         </property>
+         <property name="resizeMode">
+          <enum>QHeaderView::Stretch</enum>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>⭐ Upgrade</string>
+         </property>
+         <property name="resizeMode">
+          <enum>QHeaderView::ResizeToContents</enum>
+         </property>
+         <property name="minimumWidth">
+          <number>80</number>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>🗑️ Remover</string>
+         </property>
+         <property name="resizeMode">
+          <enum>QHeaderView::ResizeToContents</enum>
+         </property>
+         <property name="minimumWidth">
+          <number>80</number>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   
+   <!-- Relics Section - Espaço suficiente e SEM sobreposição -->
+   <item>
+    <widget class="QGroupBox" name="relicsGroup">
+     <property name="title">
+      <string>🏺 Relíquias</string>
+     </property>
+     <layout class="QVBoxLayout" name="relics_layout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_3">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="relicFilterLabel">
+          <property name="text">
+           <string>🔍 Filtrar:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="relicFilter">
+          <property name="minimumWidth">
+           <number>140</number>
+          </property>
+          <property name="currentText">
+           <string>✨ Todas</string>
+          </property>
+          <item>
+           <property name="text">
+            <string>✨ Todas</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>⚪ Comum</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>🔵 Incomum</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>🟡 Rara</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>👑 Chefe</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>🎯 Inicial</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>🏪 Loja</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>🎪 Evento</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_2">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="relicCountLabel">
+          <property name="text">
+           <string>📦 Possuídas: 0/0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="relics">
+        <property name="alternatingRowColors">
+         <bool>true</bool>
+        </property>
+        <property name="minimumHeight">
+         <number>220</number> 
+        </property>
+        <property name="maximumHeight">
+         <number>280</number> 
+        </property>
+        <property name="showGrid">
+         <bool>false</bool>
+        </property>
+        <column>
+         <property name="text">
+          <string>🏺 Nome da Relíquia</string>
+         </property>
+         <property name="resizeMode">
+          <enum>QHeaderView::Stretch</enum>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>✅ Pos.</string>
+         </property>
+         <property name="resizeMode">
+          <enum>QHeaderView::ResizeToContents</enum>
+         </property>
+         <property name="minimumWidth">
+          <number>60</number>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>🔢 Cont.</string>
+         </property>
+         <property name="resizeMode">
+          <enum>QHeaderView::ResizeToContents</enum>
+         </property>
+         <property name="minimumWidth">
+          <number>60</number>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   
+   <!-- <item>
+    <widget class="QLabel" name="statusLabel">
+     <property name="objectName">
+      <string>statusLabel</string>
+     </property>
+     <property name="text">
+      <string>✅ Pronto para carregar um save...</string>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Sunken</enum>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignLeft</set>
+     </property>
+     <property name="margin">
+      <number>6</number>
+     </property>
+     <property name="minimumHeight">
+      <number>5</number>
+     </property>
+     <property name="maximumHeight">
+      <number>5</number>
+     </property>
+    </widget>
+   </item> -->
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
+
